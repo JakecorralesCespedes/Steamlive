@@ -41,14 +41,3 @@ struct LoginView: View {
         }
     }
 
-    private func login() {
-        Auth.auth().signIn(withEmail: email, password: password) { result, error in
-            if let error = error {
-                alertMessage = "Error: \(error.localizedDescription)"
-                showAlert = true
-            } else {
-                isLoggedIn = true
-            }
-        }
-    }
-}
