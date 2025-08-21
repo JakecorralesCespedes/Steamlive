@@ -12,6 +12,8 @@
 		237915902D6D397000B40E92 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 2379158F2D6D397000B40E92 /* FirebaseDatabase */; };
 		237915922D6D397000B40E92 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 237915912D6D397000B40E92 /* FirebaseStorage */; };
 		237915942D6D3A1B00B40E92 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 237915932D6D3A1B00B40E92 /* FirebaseCore */; };
+		23BC68232D811D8F00F1C3D9 /* MongoSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 23BC68222D811D8F00F1C3D9 /* MongoSwift */; };
+		23BC68252D811D9000F1C3D9 /* MongoSwiftSync in Frameworks */ = {isa = PBXBuildFile; productRef = 23BC68242D811D9000F1C3D9 /* MongoSwiftSync */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,9 +64,11 @@
 			files = (
 				237915902D6D397000B40E92 /* FirebaseDatabase in Frameworks */,
 				237915942D6D3A1B00B40E92 /* FirebaseCore in Frameworks */,
+				23BC68252D811D9000F1C3D9 /* MongoSwiftSync in Frameworks */,
 				237915922D6D397000B40E92 /* FirebaseStorage in Frameworks */,
 				2379158C2D6D397000B40E92 /* FirebaseAnalytics in Frameworks */,
 				2379158E2D6D397000B40E92 /* FirebaseAuth in Frameworks */,
+				23BC68232D811D8F00F1C3D9 /* MongoSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -215,6 +219,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				2379158A2D6D397000B40E92 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				23BC68212D811D8F00F1C3D9 /* XCRemoteSwiftPackageReference "mongo-swift-driver" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 231E6AC82D65409E003D0F53 /* Products */;
@@ -585,6 +590,14 @@
 				minimumVersion = 11.8.1;
 			};
 		};
+		23BC68212D811D8F00F1C3D9 /* XCRemoteSwiftPackageReference "mongo-swift-driver" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mongodb/mongo-swift-driver.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -612,6 +625,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2379158A2D6D397000B40E92 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
+		};
+		23BC68222D811D8F00F1C3D9 /* MongoSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 23BC68212D811D8F00F1C3D9 /* XCRemoteSwiftPackageReference "mongo-swift-driver" */;
+			productName = MongoSwift;
+		};
+		23BC68242D811D9000F1C3D9 /* MongoSwiftSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 23BC68212D811D8F00F1C3D9 /* XCRemoteSwiftPackageReference "mongo-swift-driver" */;
+			productName = MongoSwiftSync;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

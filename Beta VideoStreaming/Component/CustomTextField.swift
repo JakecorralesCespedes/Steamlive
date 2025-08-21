@@ -2,29 +2,29 @@
 //  CustomTextField.swift
 //  Beta VideoStreaming
 //
-//  Created by Jake Abdiel Corrales Cespedes on 2/25/25.
+//  Created by Eddie Ponce on 2/23/25.
 //
 import SwiftUI
 
 struct CustomTextField: View {
+    var icon: String
     var placeholder: String
     @Binding var text: String
     var isSecure: Bool
 
     var body: some View {
-        if isSecure {
-            SecureField(placeholder, text: $text)
-                .padding()
-                .background(Color(.systemGray6))
-                .cornerRadius(10)
-        } else {
-            TextField(placeholder, text: $text)
-                .padding()
-                .background(Color(.systemGray6))
-                .cornerRadius(10)
-                .keyboardType(.emailAddress)
-                .autocapitalization(.none)
-                .disableAutocorrection(true)
+        HStack {
+            Image(systemName: icon)
+                .foregroundColor(.gray)
+            if isSecure {
+                SecureField(placeholder, text: $text)
+            } else {
+                TextField(placeholder, text: $text)
+            }
         }
+        .padding()
+        .background(Color.white)
+        .cornerRadius(10)
+        .shadow(radius: 5)
     }
 }

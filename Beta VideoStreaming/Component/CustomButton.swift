@@ -2,14 +2,14 @@
 //  CustomButton.swift
 //  Beta VideoStreaming
 //
-//  Created by Jake Abdiel Corrales Cespedes on 2/25/25.
+//  Created by Eddie Ponce on 2/24/25.
 //
 
 import SwiftUI
 
 struct CustomButton: View {
     var title: String
-    var color: Color
+    var colors: [Color]
 
     var body: some View {
         Text(title)
@@ -17,7 +17,8 @@ struct CustomButton: View {
             .foregroundColor(.white)
             .padding()
             .frame(maxWidth: .infinity)
-            .background(color)
+            .background(LinearGradient(gradient: Gradient(colors: colors), startPoint: .leading, endPoint: .trailing))
             .cornerRadius(10)
+            .shadow(radius: 5)
     }
 }

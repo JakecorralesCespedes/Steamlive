@@ -14,24 +14,35 @@ struct RegisterView: View {
     @State private var alertMessage: String = ""
 
     var body: some View {
-        VStack(spacing: 20) {
-            CustomTextField(placeholder: "Correo electrónico", text: $email, isSecure: false)
-            CustomTextField(placeholder: "Contraseña", text: $password, isSecure: true)
-
-            Button(action: {
-                register()
-            }) {
-                CustomButton(title: "Registrarse", color: .green)
-            }
-        }
-        .padding()
-        .navigationTitle("Registro")
-        .alert(isPresented: $showAlert) {
-            Alert(
-                title: Text("Aviso"),
-                message: Text(alertMessage),
-                dismissButton: .default(Text("OK"))
+        ZStack {
+            // Fondo con gradiente
+            LinearGradient(
+                gradient: Gradient(colors: [Color.green, Color.blue]),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
             )
+            .ignoresSafeArea()
+
+            VStack(spacing: 20) {
+                Text("Registro")
+                    .font(.largeTitle)
+                    .foregroundColor(.white)
+                    .bold()
+
+                // Campos de texto personalizados
+                CustomTextField(icon: "envelope", placeholder: "Correo electrónico", text: $email, isSecure: false)
+                CustomTextField(icon: "lock", placeholder: "Contraseña", text: $password, isSecure: true)
+
+                // Botón de registro con animación
+                Button(action: { register() }) {
+                    CustomButton(title: "Registrarse", colors: [Color.green, Color.blue])
+                }
+                .buttonStyle(ScaleButtonStyle())
+            }
+            .padding()
+            .alert(isPresented: $showAlert) {
+                Alert(title: Text("Aviso"), message: Text(alertMessage), dismissButton: .default(Text("OK")))
+            }
         }
     }
 

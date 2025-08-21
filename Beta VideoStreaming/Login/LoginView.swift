@@ -9,35 +9,56 @@ struct LoginView: View {
     @State private var isLoggedIn: Bool = false
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                CustomTextField(placeholder: "Correo electrónico", text: $email, isSecure: false)
-                CustomTextField(placeholder: "Contraseña", text: $password, isSecure: true)
+        NavigationStack { // Asegúrate de usar NavigationStack
+            ZStack {
+                // Fondo con gradiente
+                Image("LoginStyle2")
+                    .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+                .ignoresSafeArea()
 
-                Button(action: {
-                    login()
-                }) {
-                    CustomButton(title: "Iniciar Sesión", color: .blue)
-                }
+                VStack(spacing: 20) {
+                    Text("Bienvenido")
+                        .font(.largeTitle)
+                        .foregroundColor(.white)
+                        .bold()
+                    Image(systemName: "person.fill")
+                        .resizable()
+                        .frame(width: 100, height: 100)
+                        .foregroundColor(.white)
+                    // Campos de texto personalizados
+                    CustomTextField(icon: "envelope", placeholder: "Correo electrónico", text: $email, isSecure: false)
+                    CustomTextField(icon: "lock", placeholder: "Contraseña", text: $password, isSecure: true)
 
-                NavigationLink(destination: RegisterView()) {
-                    Text("¿No tienes una cuenta? Regístrate")
-                        .foregroundColor(.blue)
-                        .underline()
+                    // Botón con animación
+                    Button(action: { login() }) {
+                        CustomButton(title: "Iniciar Sesión", colors: [Color.blue, Color.purple])
+                    }
+                    .buttonStyle(ScaleButtonStyle())
+
+                    // Link de registro
+                    NavigationLink(destination: RegisterView()) {
+                        Text("¿No tienes una cuenta? Regístrate")
+                            .foregroundColor(.white)
+                            .underline()
+                    }
+                }
+                .padding()
+                .alert(isPresented: $showAlert) {
+                    Alert(title: Text("Aviso"), message: Text(alertMessage), dismissButton: .default(Text("OK")))
                 }
             }
-            .padding()
-            .navigationTitle("Login")
-            .alert(isPresented: $showAlert) {
-                Alert(
-                    title: Text("Aviso"),
-                    message: Text(alertMessage),
-                    dismissButton: .default(Text("OK"))
-                )
-            }
-            .navigationDestination(isPresented: $isLoggedIn) {
-                HomeView()
-            }
+            .navigationDestination(isPresented: $isLoggedIn) { HomeView() } // Mueve el navigationDestination aquí
         }
     }
 
+    private func login() {
+        Auth.auth().signIn(withEmail: email, password: password) { result, error in
+            if let error = error {
+                alertMessage = "Error: \(error.localizedDescription)"
+                showAlert = true
+            } else {
+                isLoggedIn = true
+            }
+        }
+    }
+}
